@@ -1,0 +1,21 @@
+# Python dependencies for Ollama vs LlamaCPP project
+
+# Ollama Python library
+ollama>=0.1.0
+
+# LlamaCPP Python bindings
+llama-cpp-python>=0.2.0
+
+# For benchmarking and analysis
+numpy>=1.24.0
+matplotlib>=3.7.0
+pandas>=2.0.0
+
+# For API development (optional, for advanced examples)
+requests>=2.31.0
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Utilities
+tqdm>=4.65.0
+psutil>=5.9.0

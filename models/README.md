@@ -1,0 +1,1 @@
+Download and put the llama-2-7b.Q4_K_M.gguf model file in the `models/` directory. This is the quantized version of the Llama 2 7B model used for benchmarking. You can obtain it from the official sources or repositories that provide GGUF models. Make sure to update the path in your benchmark scripts accordingly.

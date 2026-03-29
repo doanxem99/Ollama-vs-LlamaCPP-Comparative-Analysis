@@ -1,0 +1,149 @@
+{
+  "model_path": "/kaggle/working/models/llama-2-7b.Q4_K_M.gguf",
+  "gpu_layers": 35,
+  "num_runs": 3,
+  "detailed_results": {
+    "short": [
+      {
+        "prompt": "What is Python?...",
+        "tokens_per_second": 37.519593692576876,
+        "time_to_first_token": 0.10215115547180176,
+        "total_time": 3.251634359359741,
+        "input_tokens": 3,
+        "output_tokens": 122,
+        "memory_used_mb": 66.05078125
+      },
+      {
+        "prompt": "What is Python?...",
+        "tokens_per_second": 40.350358434103086,
+        "time_to_first_token": 0.030986785888671875,
+        "total_time": 3.02351713180542,
+        "input_tokens": 3,
+        "output_tokens": 122,
+        "memory_used_mb": 0.40625
+      },
+      {
+        "prompt": "What is Python?...",
+        "tokens_per_second": 40.23086705973073,
+        "time_to_first_token": 0.03103780746459961,
+        "total_time": 3.0324974060058594,
+        "input_tokens": 3,
+        "output_tokens": 122,
+        "memory_used_mb": 0.38671875
+      }
+    ],
+    "medium": [
+      {
+        "prompt": "Explain the difference between machine learning an...",
+        "tokens_per_second": 42.645596681452304,
+        "time_to_first_token": 0.048438072204589844,
+        "total_time": 3.0483803749084473,
+        "input_tokens": 12,
+        "output_tokens": 130,
+        "memory_used_mb": 24.47265625
+      },
+      {
+        "prompt": "Explain the difference between machine learning an...",
+        "tokens_per_second": 42.868714034936545,
+        "time_to_first_token": 0.032935380935668945,
+        "total_time": 3.0325145721435547,
+        "input_tokens": 12,
+        "output_tokens": 130,
+        "memory_used_mb": 0.41796875
+      },
+      {
+        "prompt": "Explain the difference between machine learning an...",
+        "tokens_per_second": 43.020576376502255,
+        "time_to_first_token": 0.03289651870727539,
+        "total_time": 3.0218098163604736,
+        "input_tokens": 12,
+        "output_tokens": 130,
+        "memory_used_mb": 0.37109375
+      }
+    ],
+    "long": [
+      {
+        "prompt": "Write a comprehensive tutorial on how to build a R...",
+        "tokens_per_second": 0.0,
+        "time_to_first_token": 0.22009825706481934,
+        "total_time": 0.22010374069213867,
+        "input_tokens": 17,
+        "output_tokens": 0,
+        "memory_used_mb": 119.90234375
+      },
+      {
+        "prompt": "Write a comprehensive tutorial on how to build a R...",
+        "tokens_per_second": 0.0,
+        "time_to_first_token": 0.04132795333862305,
+        "total_time": 0.04133152961730957,
+        "input_tokens": 17,
+        "output_tokens": 0,
+        "memory_used_mb": 0.42578125
+      },
+      {
+        "prompt": "Write a comprehensive tutorial on how to build a R...",
+        "tokens_per_second": 0.0,
+        "time_to_first_token": 0.03861737251281738,
+        "total_time": 0.038620948791503906,
+        "input_tokens": 17,
+        "output_tokens": 0,
+        "memory_used_mb": 0.37109375
+      }
+    ],
+    "code": [
+      {
+        "prompt": "Write a Python function to implement binary search...",
+        "tokens_per_second": 37.4169129692328,
+        "time_to_first_token": 0.042261362075805664,
+        "total_time": 3.046750545501709,
+        "input_tokens": 12,
+        "output_tokens": 114,
+        "memory_used_mb": 7.65625
+      },
+      {
+        "prompt": "Write a Python function to implement binary search...",
+        "tokens_per_second": 37.64371202469909,
+        "time_to_first_token": 0.03295564651489258,
+        "total_time": 3.0283942222595215,
+        "input_tokens": 12,
+        "output_tokens": 114,
+        "memory_used_mb": 0.41796875
+      },
+      {
+        "prompt": "Write a Python function to implement binary search...",
+        "tokens_per_second": 37.50765162103196,
+        "time_to_first_token": 0.032663583755493164,
+        "total_time": 3.039379835128784,
+        "input_tokens": 12,
+        "output_tokens": 114,
+        "memory_used_mb": 0.38671875
+      }
+    ]
+  },
+  "summary": {
+    "short": {
+      "avg_tps": 39.366939728803565,
+      "avg_ttft": 0.05472524960835775,
+      "avg_time": 3.1025496323903403,
+      "avg_mem": 22.28125
+    },
+    "medium": {
+      "avg_tps": 42.84496236429703,
+      "avg_ttft": 0.03808999061584473,
+      "avg_time": 3.0342349211374917,
+      "avg_mem": 8.420572916666666
+    },
+    "long": {
+      "avg_tps": 0.0,
+      "avg_ttft": 0.10001452763875325,
+      "avg_time": 0.10001873970031738,
+      "avg_mem": 40.233072916666664
+    },
+    "code": {
+      "avg_tps": 37.52275887165462,
+      "avg_ttft": 0.03596019744873047,
+      "avg_time": 3.038174867630005,
+      "avg_mem": 2.8203125
+    }
+  }
+}

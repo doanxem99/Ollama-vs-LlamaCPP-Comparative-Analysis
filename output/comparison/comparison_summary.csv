@@ -1,0 +1,5 @@
+Prompt,Ollama TPS,LlamaCPP TPS,Speedup,Ollama TTFT,LlamaCPP TTFT
+Short,21.63,39.37,1.82x,1.757s,0.055s
+Medium,27.20,42.84,1.58x,0.280s,0.038s
+Long,25.81,0.00,0.00x,0.293s,0.100s
+Code,22.08,37.52,1.70x,0.317s,0.036s
