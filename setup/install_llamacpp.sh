@@ -11,31 +11,31 @@ echo "Checking system requirements..."
 
 # Install build dependencies
 echo "Installing build dependencies..."
-# sudo apt-get update
-# sudo apt-get install -y build-essential git cmake
+sudo apt-get update
+sudo apt-get install -y build-essential git cmake
 
 # Clone LlamaCPP repository to this location
-# INSTALL_DIR="$HOME/llamacpp"
+INSTALL_DIR="$HOME/llamacpp"
 CURRENT_DIR=$(pwd)
 INSTALL_DIR="${LLAMA_DIR:-$CURRENT_DIR/llama.cpp}"
 VERIFY_DIR="$INSTALL_DIR/build/bin"
 
-# if [ -d "$INSTALL_DIR" ]; then
-#     echo "LlamaCPP directory already exists at $INSTALL_DIR"
-#     echo "Updating repository..."
-#     cd "$INSTALL_DIR"
-#     git pull
-# else
-#     echo "Cloning LlamaCPP repository..."
-#     git clone https://github.com/ggerganov/llama.cpp.git "$INSTALL_DIR"
-#     cd "$INSTALL_DIR"
-# fi
+if [ -d "$INSTALL_DIR" ]; then
+    echo "LlamaCPP directory already exists at $INSTALL_DIR"
+    echo "Updating repository..."
+    cd "$INSTALL_DIR"
+    git pull
+else
+    echo "Cloning LlamaCPP repository..."
+    git clone https://github.com/ggerganov/llama.cpp.git "$INSTALL_DIR"
+    cd "$INSTALL_DIR"
+fi
 
 # Build LlamaCPP
 echo ""
 echo "Building LlamaCPP..."
-# cmake -B build
-# cmake --build build --config Release -j $(nproc)
+cmake -B build
+cmake --build build --config Release -j $(nproc)
 
 # Verify build
 if [ -f "$VERIFY_DIR/llama-cli" ]; then
