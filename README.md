@@ -55,7 +55,7 @@ This project provides an in-depth analysis comparing Ollama and LlamaCPP, coveri
    ```bash
    python3 -m venv venv
    source venv/bin/activate  # Linux/Mac
-   pip install -r setup/requirements.txt
+   pip install -r requirements.txt
    ```
 
 3. Install Ollama:
@@ -77,7 +77,7 @@ This project provides an in-depth analysis comparing Ollama and LlamaCPP, coveri
 6. Download a GGUF model:
    ```bash
    mkdir -p models
-   # Visit https://huggingface.co/TheBloke for models
+   # See models/README.md for where to download GGUFs and which quantization to pick
    ```
 
 See [Installation Guide](docs/02_installation_guide.md) for detailed instructions.
@@ -88,7 +88,6 @@ See [Installation Guide](docs/02_installation_guide.md) for detailed instruction
 - [01 - Introduction](docs/01_introduction.md)
 - [02 - Installation Guide](docs/02_installation_guide.md)
 - [03 - Theoretical Background](docs/03_theoretical_background.md)
-- More chapters coming in Weeks 2-5
 
 ### LaTeX Report (tex/)
 Compile the full report:
@@ -100,7 +99,7 @@ pdflatex main.tex  # Run twice for TOC
 
 ## Code Examples
 
-### Ollama Examples (Week 2)
+### Ollama Examples
 ```bash
 cd code/ollama_examples
 python basic_chat.py              # Simple text generation
@@ -108,22 +107,74 @@ python streaming_example.py       # Streaming responses
 python advanced_chatbot.py        # Chatbot with history
 ```
 
-### LlamaCPP Examples (Week 3)
+### LlamaCPP Examples
 ```bash
 cd code/llamacpp_examples
 python basic_inference.py         # Simple inference
 python advanced_chat.py           # Interactive chat
 ```
 
-### Benchmarks (Week 4)
+## GUI Usage (Web/Desktop)
+
+Both tools can be used from the terminal/API, but they also have a convenient GUI for interactive chatting.
+
+### Ollama GUI
+
+1. Make sure Ollama is running (desktop app or `ollama serve`).
+2. Pull a model once (e.g., `ollama pull gemma3` or `ollama pull llama2:7b`).
+3. In the GUI, select the model and start chatting.
+
+![Ollama GUI](docs/images/ollama.png)
+
+### llama.cpp Web UI
+
+1. Build llama.cpp via `setup/install_llamacpp.sh` (or build it manually).
+2. Download a GGUF model into `models/` (see `models/README.md`).
+3. Start the local web server:
+
+```bash
+# If you ran the install script from ./setup, binaries live here:
+./setup/llama.cpp/build/bin/llama-server -m models/llama-2-7b.Q4_K_M.gguf --port 8080
+
+# Some llama.cpp versions output `server` instead of `llama-server`.
+./setup/llama.cpp/build/bin/server -m models/llama-2-7b.Q4_K_M.gguf --port 8080
+```
+
+Then open: http://127.0.0.1:8080
+
+![llama.cpp Web UI](docs/images/llama.png)
+
+### Benchmarks (Recommended: Kaggle)
+
+The main benchmark in this project is designed to be run on Kaggle for a consistent GPU environment.
+Use the notebook: [kaggle_full-benchmark-ollama-llamacpp.ipynb](kaggle_full-benchmark-ollama-llamacpp.ipynb)
+
+**Kaggle settings**
+- Settings → Accelerator → GPU (T4 x2)
+- Settings → Internet → On
+
+**Run**
+1. Upload/open the notebook in Kaggle
+2. Run all cells
+3. Download artifacts from the Output tab:
+   - `llamacpp_results.json`
+   - `ollama_results.json`
+   - `comparison_summary.csv`
+   - `comparison_chart.png`
+   - `latex_table.tex`
+
+The latest exported artifacts in this repo are under `output/comparison/`.
+
+### Benchmarks (Local scripts)
+
 ```bash
 cd code/comparison
-python benchmarks/speed_benchmark.py
-python benchmarks/memory_benchmark.py
+python benchmarks/speed_benchmark.py --ollama-model llama2:7b --llamacpp-model ../../models/llama-2-7b.Q4_K_M.gguf
+python benchmarks/memory_benchmark.py --ollama-model llama2:7b --llamacpp-model ../../models/llama-2-7b.Q4_K_M.gguf
 python generate_charts.py
 ```
 
-See [HOMEWORK_PLAN.md](HOMEWORK_PLAN.md) for detailed breakdown.
+See [tmp/HOMEWORK_PLAN.md](tmp/HOMEWORK_PLAN.md) for detailed breakdown.
 
 ## Research Methodology
 
@@ -186,7 +237,3 @@ See [Installation Guide](docs/02_installation_guide.md) for more troubleshooting
 - Georgi Gerganov and llama.cpp contributors
 - Meta AI for LLaMA models
 - The open-source LLM community
-
----
-
-**Last Updated:** Week 2 - March 2026
